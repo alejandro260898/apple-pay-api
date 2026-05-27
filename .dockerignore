@@ -1,0 +1,92 @@
+# Archivos y directorios a ignorar en Docker
+# Esto optimiza el build y reduce el tamaño de la imagen
+
+# Entorno virtual Python
+venv/
+env/
+.venv/
+.env/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Archivos de configuración local
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Archivos de Git
+.git/
+.gitignore
+
+# Archivos de Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Archivos de documentación
+README.md
+*.md
+
+# Archivos de testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Archivos de logs
+*.log
+logs/
+
+# Archivos temporales
+tmp/
+temp/
+.tmp/
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Archivos de desarrollo que no se necesitan en producción
+setup.py
+run_local.py
+test_api.py
+deploy.sh
+examples/
+
+

@@ -1,0 +1,82 @@
+{
+  "subscription_examples": {
+    "valid_subscription": {
+      "original_transaction_id": "1000000831360853",
+      "product_id": "basic_subscription_1_month",
+      "purchase_date": "2024-01-01T00:00:00Z",
+      "expires_date": "2024-02-01T00:00:00Z",
+      "status": "active",
+      "auto_renew_status": true,
+      "environment": "sandbox"
+    },
+    "expired_subscription": {
+      "original_transaction_id": "1000000831360854",
+      "product_id": "premium_subscription_1_year",
+      "purchase_date": "2023-01-01T00:00:00Z",
+      "expires_date": "2024-01-01T00:00:00Z",
+      "status": "expired",
+      "auto_renew_status": false,
+      "environment": "production"
+    },
+    "cancelled_subscription": {
+      "original_transaction_id": "1000000831360855",
+      "product_id": "basic_subscription_1_month",
+      "purchase_date": "2024-01-01T00:00:00Z",
+      "expires_date": "2024-02-01T00:00:00Z",
+      "status": "cancelled",
+      "auto_renew_status": false,
+      "environment": "sandbox"
+    }
+  },
+  "api_requests": {
+    "get_subscription": {
+      "method": "GET",
+      "url": "https://applepay.recommendnetworking.com/api/v1/subscriptions/1000000831360853",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    },
+    "validate_subscription": {
+      "method": "POST",
+      "url": "https://applepay.recommendnetworking.com/api/v1/subscriptions/validate",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "original_transaction_id": "1000000831360853",
+        "receipt_data": "base64_encoded_receipt_data_here"
+      }
+    },
+    "health_check": {
+      "method": "GET",
+      "url": "https://applepay.recommendnetworking.com/health",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  },
+  "curl_examples": {
+    "get_subscription": "curl -X GET 'https://applepay.recommendnetworking.com/api/v1/subscriptions/1000000831360853'",
+    "validate_subscription": "curl -X POST 'https://applepay.recommendnetworking.com/api/v1/subscriptions/validate' -H 'Content-Type: application/json' -d '{\"original_transaction_id\": \"1000000831360853\", \"receipt_data\": \"base64_encoded_receipt_data\"}'",
+    "health_check": "curl -X GET 'https://applepay.recommendnetworking.com/health'"
+  },
+  "error_responses": {
+    "subscription_not_found": {
+      "error": "Suscripción no encontrada",
+      "detail": "Suscripción con original_transaction_id 'invalid_id' no encontrada",
+      "timestamp": "2024-01-01T00:00:00Z"
+    },
+    "invalid_request": {
+      "error": "Solicitud inválida",
+      "detail": "original_transaction_id es requerido",
+      "timestamp": "2024-01-01T00:00:00Z"
+    },
+    "server_error": {
+      "error": "Error interno del servidor",
+      "detail": "Error validando suscripción: Connection timeout",
+      "timestamp": "2024-01-01T00:00:00Z"
+    }
+  }
+}
+
+

@@ -1,0 +1,94 @@
+{
+  "apple_subscription_examples": {
+    "verify_subscription_request": {
+      "transaction_id": "1000000123456789",
+      "product_id": "com.tuapp.subscription.monthly",
+      "user_id": "user_123",
+      "receipt_data": "base64_encoded_receipt_data_optional"
+    },
+    "verify_subscription_response_success": {
+      "success": true,
+      "original_transaction_id": "1000000123456789",
+      "transaction_id": "1000000123456790",
+      "product_id": "com.tuapp.subscription.monthly",
+      "purchase_date": 1698765432000,
+      "expires_date": 1701357432000,
+      "is_active": true,
+      "subscription_status": "ACTIVE",
+      "auto_renew_enabled": true,
+      "environment": "sandbox"
+    },
+    "verify_subscription_response_error": {
+      "success": false,
+      "error": "Transaction not found",
+      "environment": "sandbox"
+    },
+    "subscription_status_request": {
+      "original_transaction_id": "1000000123456789"
+    },
+    "subscription_status_response": {
+      "success": true,
+      "original_transaction_id": "1000000123456789",
+      "transaction_id": "1000000123456790",
+      "product_id": "com.tuapp.subscription.monthly",
+      "purchase_date": 1698765432000,
+      "expires_date": 1701357432000,
+      "is_active": true,
+      "subscription_status": "ACTIVE",
+      "auto_renew_enabled": true,
+      "environment": "sandbox"
+    }
+  },
+  "curl_examples": {
+    "verify_subscription": "curl -X POST 'https://applepay.recommendnetworking.com/api/subscriptions/verify-apple' -H 'Content-Type: application/json' -d '{\"transaction_id\": \"1000000123456789\", \"product_id\": \"com.tuapp.subscription.monthly\", \"user_id\": \"user_123\"}'",
+    "get_subscription_status": "curl -X GET 'https://applepay.recommendnetworking.com/api/subscriptions/status/1000000123456789'",
+    "health_check": "curl -X GET 'https://applepay.recommendnetworking.com/health'"
+  },
+  "flutter_integration_example": {
+    "description": "Ejemplo de integración desde Flutter después del pago exitoso",
+    "code": "// En InAppPurchases.dart, después de línea 493\nFuture<void> enviarSubscripcionAApi({\n  required String transactionId,\n  required String productId,\n  required String userId,\n}) async {\n  try {\n    final response = await http.post(\n      Uri.parse('${TU_API_URL}/api/subscriptions/verify-apple'),\n      headers: {'Content-Type': 'application/json'},\n      body: jsonEncode({\n        'transaction_id': transactionId,\n        'product_id': productId,\n        'user_id': userId,\n      }),\n    );\n\n    if (response.statusCode == 200) {\n      final data = jsonDecode(response.body);\n      if (data['success']) {\n        print('✅ Suscripción verificada: ${data['original_transaction_id']}');\n        // Actualizar estado local con los datos de la API\n      }\n    }\n  } catch (e) {\n    print('❌ Error verificando con API: $e');\n  }\n}"
+  },
+  "error_responses": {
+    "transaction_not_found": {
+      "success": false,
+      "error": "Transaction not found",
+      "environment": "sandbox"
+    },
+    "subscription_not_found": {
+      "success": false,
+      "error": "Subscription not found",
+      "environment": "sandbox"
+    },
+    "invalid_jwt": {
+      "success": false,
+      "error": "Invalid or expired JWT token",
+      "environment": "sandbox"
+    },
+    "wrong_bundle_id": {
+      "success": false,
+      "error": "Transaction does not belong to this app",
+      "environment": "sandbox"
+    },
+    "server_error": {
+      "success": false,
+      "error": "Internal server error: Connection timeout",
+      "environment": "sandbox"
+    }
+  },
+  "configuration_examples": {
+    "env_file": {
+      "APPLE_KEY_ID": "YOUR_APPLE_KEY_ID",
+      "APPLE_ISSUER_ID": "YOUR_APPLE_ISSUER_ID",
+      "APPLE_BUNDLE_ID": "com.tuapp.bundleid",
+      "APPLE_ENVIRONMENT": "sandbox",
+      "APPLE_PRIVATE_KEY_PATH": "/app/secrets/AuthKey_YOUR_APPLE_KEY_ID.p8"
+    },
+    "docker_compose_env": {
+      "APPLE_KEY_ID": "YOUR_APPLE_KEY_ID",
+      "APPLE_ISSUER_ID": "YOUR_APPLE_ISSUER_ID",
+      "APPLE_BUNDLE_ID": "com.tuapp.bundleid",
+      "APPLE_ENVIRONMENT": "sandbox",
+      "APPLE_PRIVATE_KEY_PATH": "/app/secrets/AuthKey_YOUR_APPLE_KEY_ID.p8"
+    }
+  }
+}

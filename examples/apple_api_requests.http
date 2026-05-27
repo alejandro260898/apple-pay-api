@@ -1,0 +1,70 @@
+### Apple Pay API - Ejemplos de Requests con App Store Server API
+### Usar con VS Code REST Client o similar
+
+### 1. Health Check
+GET https://applepay.recommendnetworking.com/health
+Content-Type: application/json
+
+### 2. Health Check de Suscripciones (Legacy)
+GET https://applepay.recommendnetworking.com/api/v1/subscriptions/health
+Content-Type: application/json
+
+### 3. Verificar Suscripción Apple (App Store Server API)
+POST https://applepay.recommendnetworking.com/api/subscriptions/verify-apple
+Content-Type: application/json
+
+{
+  "transaction_id": "1000000123456789",
+  "product_id": "com.tuapp.subscription.monthly",
+  "user_id": "user_123",
+  "receipt_data": "base64_encoded_receipt_data_optional"
+}
+
+### 4. Obtener Estado de Suscripción por ID (GET)
+GET https://applepay.recommendnetworking.com/api/subscriptions/status/1000000123456789
+Content-Type: application/json
+
+### 5. Obtener Estado de Suscripción por ID (POST)
+POST https://applepay.recommendnetworking.com/api/subscriptions/status
+Content-Type: application/json
+
+{
+  "original_transaction_id": "1000000123456789"
+}
+
+### 6. Obtener Suscripción por ID (Legacy)
+GET https://applepay.recommendnetworking.com/api/v1/subscriptions/1000000123456789
+Content-Type: application/json
+
+### 7. Validar Suscripción con Recibo (Legacy)
+POST https://applepay.recommendnetworking.com/api/v1/subscriptions/validate
+Content-Type: application/json
+
+{
+  "original_transaction_id": "1000000123456789",
+  "receipt_data": "base64_encoded_receipt_data"
+}
+
+### 8. Documentación Swagger
+GET https://applepay.recommendnetworking.com/docs
+
+### 9. Documentación ReDoc
+GET https://applepay.recommendnetworking.com/redoc
+
+### 10. Test Local - Health Check
+GET http://localhost:8000/health
+Content-Type: application/json
+
+### 11. Test Local - Verificar Suscripción Apple
+POST http://localhost:8000/api/subscriptions/verify-apple
+Content-Type: application/json
+
+{
+  "transaction_id": "1000000123456789",
+  "product_id": "com.tuapp.subscription.monthly",
+  "user_id": "test_user"
+}
+
+### 12. Test Local - Estado de Suscripción
+GET http://localhost:8000/api/subscriptions/status/1000000123456789
+Content-Type: application/json

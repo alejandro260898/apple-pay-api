@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  apple-pay-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apple-pay-api
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=true
+      - LOG_LEVEL=debug
+      - APPLE_KEY_ID=${APPLE_KEY_ID}
+      - APPLE_ISSUER_ID=${APPLE_ISSUER_ID}
+      - APPLE_BUNDLE_ID=${APPLE_BUNDLE_ID}
+      - APPLE_ENVIRONMENT=${APPLE_ENVIRONMENT:-sandbox}
+      - APPLE_PRIVATE_KEY_PATH=${APPLE_PRIVATE_KEY_PATH:-/app/secrets/AuthKey_YOUR_APPLE_KEY_ID.p8}
+      - APPLE_SHARED_SECRET=${APPLE_SHARED_SECRET}
+    volumes:
+      - ./app:/app/app
+      - ./logs:/app/logs
+      - ./secrets:/app/secrets:ro
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - apple-pay-network
+
+networks:
+  apple-pay-network:
+    driver: bridge

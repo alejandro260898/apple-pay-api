@@ -1,0 +1,51 @@
+### Apple Pay API - Ejemplos de Requests
+### Usar con VS Code REST Client o similar
+
+### 1. Health Check
+GET https://applepay.recommendnetworking.com/health
+Content-Type: application/json
+
+### 2. Health Check de Suscripciones
+GET https://applepay.recommendnetworking.com/api/v1/subscriptions/health
+Content-Type: application/json
+
+### 3. Obtener Suscripción por ID (Válida)
+GET https://applepay.recommendnetworking.com/api/v1/subscriptions/1000000831360853
+Content-Type: application/json
+
+### 4. Obtener Suscripción por ID (No encontrada)
+GET https://applepay.recommendnetworking.com/api/v1/subscriptions/invalid_id
+Content-Type: application/json
+
+### 5. Validar Suscripción con Recibo
+POST https://applepay.recommendnetworking.com/api/v1/subscriptions/validate
+Content-Type: application/json
+
+{
+  "original_transaction_id": "1000000831360853",
+  "receipt_data": "base64_encoded_receipt_data_here"
+}
+
+### 6. Validar Suscripción sin Recibo
+POST https://applepay.recommendnetworking.com/api/v1/subscriptions/validate
+Content-Type: application/json
+
+{
+  "original_transaction_id": "1000000831360853"
+}
+
+### 7. Documentación Swagger
+GET https://applepay.recommendnetworking.com/docs
+
+### 8. Documentación ReDoc
+GET https://applepay.recommendnetworking.com/redoc
+
+### 9. Test Local - Health Check
+GET http://localhost:8000/health
+Content-Type: application/json
+
+### 10. Test Local - Suscripción
+GET http://localhost:8000/api/v1/subscriptions/1000000831360853
+Content-Type: application/json
+
+
